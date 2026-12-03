@@ -260,6 +260,54 @@ html{scroll-behavior:smooth}body{margin:0}
   .js .lp-chart[data-reveal] img{clip-path:none}
 }
 
+/* ===== Análisis: elegir una tarjeta pequeña y verla en grande ===== */
+.lp-explorer{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:360px minmax(0,1fr);gap:28px;align-items:start}
+.lp-picks{display:flex;flex-direction:column;gap:12px}
+.lp-pick{appearance:none;font:inherit;color:inherit;text-align:left;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 104px;align-items:center;gap:14px;min-height:88px;padding:12px 12px 12px 18px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .25s ease,box-shadow .3s ease,background .25s ease}
+.lp-pick-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lp-pick b{font:700 18px/24px var(--font-display);transition:color .2s ease}
+.lp-pick-text span{font-size:14px;line-height:19px;color:var(--ink-muted)}
+.lp-pick img{width:104px;height:auto;opacity:.55;filter:grayscale(.6);transition:opacity .3s ease,filter .3s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
+.lp-pick:hover{transform:translateX(6px);border-color:var(--primary)}
+.lp-pick:hover img{opacity:.9;filter:none;transform:scale(1.06)}
+.lp-pick:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.lp-pick.on{border-color:var(--primary);background:var(--primary-tint);box-shadow:var(--sh-deck);transform:translateX(10px)}
+.lp-pick.on b{color:var(--primary)}
+.lp-pick.on img{opacity:1;filter:none}
+/* Barra de avance mientras pasan solas. */
+.lp-pick::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--signal);transform:scaleX(0);transform-origin:left}
+.lp-explorer.auto .lp-pick.on::after{animation:lp-progress var(--every,6s) linear forwards}
+@keyframes lp-progress{to{transform:scaleX(1)}}
+
+.lp-stage{display:grid;padding:28px;overflow:hidden}
+.lp-panel{grid-area:1/1;display:flex;flex-direction:column;gap:14px;min-width:0;opacity:0;visibility:hidden;transform:translateY(16px) scale(.985);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s linear .45s}
+.lp-panel.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease .05s,transform .55s cubic-bezier(.2,.8,.2,1) .05s,visibility 0s}
+.lp-panel h3{font-size:30px;line-height:1.1}
+.lp-panel .q{margin-top:4px;font-size:18px;color:var(--ink-muted)}
+.lp-panel img{display:block;width:100%;height:auto}
+.lp-panel.on img{animation:lp-wipe 1.2s cubic-bezier(.6,0,.2,1) both}
+@keyframes lp-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.lp-panel .desc{font-size:17px;line-height:1.6;color:var(--ink-muted);max-width:52em}
+.lp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:16px;border-top:1px solid var(--line)}
+.lp-stats span{display:flex;flex-direction:column;font-size:14px;color:var(--ink-muted)}
+.lp-stats b{font:800 26px/1.2 var(--font-display);color:var(--ink);font-variant-numeric:tabular-nums}
+.lp-stats b.good{color:var(--good)}
+
+@media (max-width:900px){
+  .lp-explorer{grid-template-columns:1fr}
+  .lp-picks{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 12px;margin:0 -4px;scrollbar-width:none}
+  .lp-pick{flex:none;width:250px;scroll-snap-align:start}
+  .lp-pick:hover,.lp-pick.on{transform:none}
+  .lp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .lp-stage{padding:18px}
+  .lp-panel h3{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lp-panel,.lp-panel.on{transition:none}
+}
+
 .lp-screen.tz-light{--bg:#FFFFFF;--surface:#FFFFFF;--surface-sunken:#E6F0F2;--line:#B7D6DA;--line-strong:#5D8890;--ink:#02171D;--ink-muted:#3F6A72;--ink-faint:#6B8F96;--primary:#00607A;--on-primary:#FFFFFF;--primary-tint:#D8EDF1;--signal:#E39A2D;--signal-ink:#8A520E;--fat:#A9690F;--water:#3E73B0;--bone:#8A5A9E;--good:#1D5F86;--good-tint:#E3EEF5;--bad:#A84A1E;--bad-tint:#F8E9E0;--arrow-good:#2E7D32;--arrow-bad:#C62828;--warn:#7A5C00;--focus:#00607A;--scrim:#02171D8C;--shadow-sheet:0 -8px 32px rgba(0,40,50,0.28);--font-display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--font-body:"Figtree","Segoe UI",Roboto,system-ui,sans-serif;--radius-sm:8px;--radius-md:14px;--radius-lg:20px;--radius-pill:999px;--sh:0 1px 2px rgba(0,60,72,.10),0 10px 22px -10px rgba(0,85,115,.38);--sh-deck:0 2px 4px rgba(0,60,72,.10),0 16px 32px -12px rgba(0,85,115,.45)}
 @media (prefers-color-scheme:dark){.lp{--sh:none;--sh-deck:0 2px 4px rgba(0,0,0,.35),0 16px 32px -12px rgba(0,0,0,.7);--bg:#0E1416;--surface:#162023;--surface-sunken:#0A0F11;--line:#2A3634;--line-strong:#66746F;--ink:#E8EEEA;--ink-muted:#9AA8A4;--ink-faint:#5F6E6A;--primary:#5CC3C8;--on-primary:#04262A;--primary-tint:#123438;--signal:#F0B55E;--signal-ink:#F1B866;--fat:#E7A64C;--water:#86AEE0;--bone:#AEB4A6;--good:#7DBCE0;--good-tint:#16303D;--bad:#F2925F;--bad-tint:#3A2216;--arrow-good:#81C784;--arrow-bad:#EF9A9A;--warn:#E3C35A;--focus:#9BE3E6;--scrim:#000000AA;--shadow-sheet:0 -8px 32px rgba(0,0,0,0.5)}.lp img.light,.lp .lp-logo.light{display:none}.lp img.dark,.lp .lp-logo.dark{display:block}.lp-store{background:#E8EEEA;color:#02171D}}
 </style>
@@ -275,7 +323,7 @@ html{scroll-behavior:smooth}body{margin:0}
   </a>
   <nav class="lp-nav" aria-label="Secciones">
     <a href="#registro">Registro</a>
-    <a href="#tendencia">Tendencia</a>
+    <a href="#analisis">Análisis</a>
     <a href="#privacidad">Privacidad</a>
   </nav>
 </header>
@@ -429,36 +477,28 @@ html{scroll-behavior:smooth}body{margin:0}
   </ul>
 </section>
 
-<!-- Tendencia -->
-<section class="lp-section" id="tendencia">
-  <div class="lp-center">
-    <span class="lp-eyebrow">02 · La tendencia</span>
-    <h2>Un día subes medio kilo de agua. La línea no se inmuta.</h2>
-    <p>Los puntos son tus pesadas; la línea, una media que reparte el peso de cada día según el tiempo que ha pasado. Así ves hacia dónde vas aunque no te peses todos los días.</p>
-  </div>
-  <figure class="lp-chart tz-card">
-    <img class="light" src="charts/trend-700.svg" alt="Tendencia de peso de 82,1 a 79,4 kg en tres meses, con la banda del objetivo en 78,5 kg">
-    <img class="dark" src="charts/trend-700-dark.svg" alt="">
-    <figcaption>
-      <span><b>82,1 kg</b>hace 3 meses</span>
-      <span><b>79,4 kg</b>hoy</span>
-      <span><b class="good">−2,7 kg</b>de tendencia</span>
-      <span><b>25 nov</b>llegada prevista</span>
-    </figcaption>
-  </figure>
-</section>
-
-<!-- Análisis -->
+<!-- Análisis: tarjetas pequeñas para elegir y la elegida en grande -->
 <section class="lp-section tint" id="analisis">
   <div class="lp-center">
-    <span class="lp-eyebrow">03 · Análisis</span>
+    <span class="lp-eyebrow">02 · Tendencia y análisis</span>
     <h2>Cinco preguntas que tu báscula no te contesta.</h2>
+    <p>Elige una y mírala en grande.</p>
   </div>
-  <div class="lp-cards">
-    <article class="tz-card lp-acard"><h3>Composición</h3><p>¿Lo que pierdo es grasa o músculo?</p><img class="light" src="charts/composition-326.svg" alt="Masa magra estable y masa grasa de 17,4 a 14,9 kg"><img class="dark" src="charts/composition-326-dark.svg" alt=""><span>Casi todo lo perdido es grasa: −2,5 kg.</span></article>
-    <article class="tz-card lp-acard"><h3>Recomposición</h3><p>¿Bajo grasa y subo músculo a la vez?</p><img class="light" src="charts/recomp-326.svg" alt="Grasa −2,4 puntos y músculo +0,9 kg desde el inicio"><img class="dark" src="charts/recomp-326-dark.svg" alt=""><span>Grasa −2,4 puntos, músculo +0,9 kg.</span></article>
-    <article class="tz-card lp-acard"><h3>Semanal</h3><p>¿Qué semanas fueron buenas?</p><img class="light" src="charts/weekly-326.svg" alt="10 de 11 semanas a la baja"><img class="dark" src="charts/weekly-326-dark.svg" alt=""><span>10 de 11 semanas a la baja.</span></article>
-    <article class="tz-card lp-acard"><h3>Previsión</h3><p>¿Cuándo llego, si sigo así?</p><img class="light" src="charts/projection-326.svg" alt="Llegada a 78,5 kg hacia el 25 de noviembre"><img class="dark" src="charts/projection-326-dark.svg" alt=""><span>A este ritmo, 78,5 kg hacia el 25 nov.</span></article>
+  <div class="lp-explorer">
+    <div class="lp-picks" role="tablist" aria-label="Análisis">
+      <button class="lp-pick on" type="button" role="tab" aria-selected="true" aria-controls="lp-an-tendencia" data-key="tendencia"><span class="lp-pick-text"><b>Tendencia</b><span>¿Voy bien, sin el ruido diario?</span></span><img class="light" src="charts/trend-326.svg" alt=""><img class="dark" src="charts/trend-326-dark.svg" alt=""></button>
+      <button class="lp-pick" type="button" role="tab" aria-selected="false" aria-controls="lp-an-composicion" data-key="composicion"><span class="lp-pick-text"><b>Composición</b><span>¿Lo que pierdo es grasa o músculo?</span></span><img class="light" src="charts/composition-326.svg" alt=""><img class="dark" src="charts/composition-326-dark.svg" alt=""></button>
+      <button class="lp-pick" type="button" role="tab" aria-selected="false" aria-controls="lp-an-recomposicion" data-key="recomposicion"><span class="lp-pick-text"><b>Recomposición</b><span>¿Bajo grasa y subo músculo a la vez?</span></span><img class="light" src="charts/recomp-326.svg" alt=""><img class="dark" src="charts/recomp-326-dark.svg" alt=""></button>
+      <button class="lp-pick" type="button" role="tab" aria-selected="false" aria-controls="lp-an-semanal" data-key="semanal"><span class="lp-pick-text"><b>Semanal</b><span>¿Qué semanas fueron buenas?</span></span><img class="light" src="charts/weekly-326.svg" alt=""><img class="dark" src="charts/weekly-326-dark.svg" alt=""></button>
+      <button class="lp-pick" type="button" role="tab" aria-selected="false" aria-controls="lp-an-prevision" data-key="prevision"><span class="lp-pick-text"><b>Previsión</b><span>¿Cuándo llego, si sigo así?</span></span><img class="light" src="charts/projection-326.svg" alt=""><img class="dark" src="charts/projection-326-dark.svg" alt=""></button>
+    </div>
+    <div class="lp-stage tz-card">
+      <article class="lp-panel on" id="lp-an-tendencia" role="tabpanel"><header><h3>Tendencia</h3><p class="q">¿Voy bien, sin el ruido diario?</p></header><img class="light" src="charts/trend-700.svg" alt="Tendencia de peso de 82,1 a 79,4 kg en tres meses, con la banda del objetivo en 78,5 kg"><img class="dark" src="charts/trend-700-dark.svg" alt=""><p class="desc">Los puntos son tus pesadas; la línea, una media que reparte el peso de cada día según el tiempo que ha pasado. Un día subes medio kilo de agua y la línea no se inmuta: ves hacia dónde vas aunque no te peses todos los días.</p><div class="lp-stats"><span><b>82,1 kg</b>hace 3 meses</span><span><b>79,4 kg</b>hoy</span><span><b class="good">−2,7 kg</b>de tendencia</span><span><b>−0,1 kg</b>por semana</span></div></article>
+      <article class="lp-panel" id="lp-an-composicion" role="tabpanel"><header><h3>Composición</h3><p class="q">¿Lo que pierdo es grasa o músculo?</p></header><img class="light" src="charts/composition-560.svg" alt="Masa magra casi estable, de 64,7 a 64,5 kg, y masa grasa de 17,4 a 14,9 kg"><img class="dark" src="charts/composition-560-dark.svg" alt=""><p class="desc">Separa tu peso en masa grasa y masa magra, cada una con su propia escala, para que se vea qué estás perdiendo de verdad. Bajar de peso no sirve de mucho si lo que se va es músculo.</p><div class="lp-stats"><span><b>14,9 kg</b>de grasa</span><span><b>64,5 kg</b>de masa magra</span><span><b class="good">−2,5 kg</b>de grasa</span><span><b>−0,2 kg</b>de magra</span></div></article>
+      <article class="lp-panel" id="lp-an-recomposicion" role="tabpanel"><header><h3>Recomposición</h3><p class="q">¿Bajo grasa y subo músculo a la vez?</p></header><img class="light" src="charts/recomp-560.svg" alt="Desde el inicio: % de grasa −2,4 puntos y masa muscular +0,9 kg"><img class="dark" src="charts/recomp-560-dark.svg" alt=""><p class="desc">Pone tu % de grasa y tu músculo en el mismo punto de partida y enseña cuánto se ha movido cada uno. Si la grasa baja mientras el músculo sube, estás recomponiendo aunque la báscula apenas cambie.</p><div class="lp-stats"><span><b class="good">−2,4 pt</b>de % de grasa</span><span><b class="good">+0,9 kg</b>de músculo</span><span><b>14 jul</b>desde</span><span><b>48</b>días con datos</span></div></article>
+      <article class="lp-panel" id="lp-an-semanal" role="tabpanel"><header><h3>Semanal</h3><p class="q">¿Qué semanas fueron buenas?</p></header><img class="light" src="charts/weekly-560.svg" alt="Barras de variación semanal: 10 de 11 semanas a la baja"><img class="dark" src="charts/weekly-560-dark.svg" alt=""><p class="desc">Cada barra es una semana de tendencia: azul si te acercó a tu objetivo, naranja si te alejó. Las rachas y los tropiezos se ven de un vistazo, sin echar cuentas.</p><div class="lp-stats"><span><b class="good">10</b>semanas a la baja</span><span><b>1</b>semana al alza</span><span><b>−0,9 kg</b>mejor semana</span><span><b>+0,6 kg</b>peor semana</span></div></article>
+      <article class="lp-panel" id="lp-an-prevision" role="tabpanel"><header><h3>Previsión</h3><p class="q">¿Cuándo llego, si sigo así?</p></header><img class="light" src="charts/projection-560.svg" alt="Tendencia prolongada hasta 78,5 kg hacia el 25 de noviembre"><img class="dark" src="charts/projection-560-dark.svg" alt=""><p class="desc">Prolonga tu ritmo de las últimas cuatro semanas hasta tu objetivo y te da una fecha. Si aflojas, la fecha se aleja; si aprietas, se acerca. Sin promesas: solo la cuenta.</p><div class="lp-stats"><span><b>78,5 kg</b>objetivo</span><span><b>0,9 kg</b>te faltan</span><span><b>−0,1 kg</b>por semana</span><span><b class="good">25 nov</b>llegada prevista</span></div></article>
+    </div>
   </div>
 </section>
 
@@ -466,7 +506,7 @@ html{scroll-behavior:smooth}body{margin:0}
 <section class="lp-section" id="pantallas">
   <div class="lp-split reverse">
     <div class="lp-copy">
-      <span class="lp-eyebrow">04 · Hecha con calma</span>
+      <span class="lp-eyebrow">03 · Hecha con calma</span>
       <h2>Cifras grandes, colores que significan algo.</h2>
       <p>Azul cuando vas hacia tu objetivo, naranja cuando te alejas, siempre con flecha y signo. Lo favorable depende de cada métrica: la grasa conviene que baje y el músculo, que suba.</p>
       <ul class="lp-ticks">
@@ -586,7 +626,7 @@ html{scroll-behavior:smooth}body{margin:0}
 <!-- Privacidad -->
 <section class="lp-dark" id="privacidad">
   <div class="lp-center">
-    <span class="lp-eyebrow">05 · Tus datos</span>
+    <span class="lp-eyebrow">04 · Tus datos</span>
     <h2>Tu peso no es asunto de nadie más.</h2>
     <p>Trazo no tiene servidor ni cuentas. Nadie, tampoco quien la ha hecho, puede ver lo que apuntas.</p>
   </div>
@@ -621,10 +661,81 @@ html{scroll-behavior:smooth}body{margin:0}
   const onScroll = () => top && top.classList.toggle('scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Análisis: al elegir una tarjeta pequeña se ve en grande. Pasan solas cada 6 s
+  // mientras se ven, hasta que el visitante elige una o pasa el ratón por encima.
+  const explorer = document.querySelector('.lp-explorer');
+  const picks = [...document.querySelectorAll('.lp-pick')];
+  const panels = [...document.querySelectorAll('.lp-panel')];
+  let current = 0;
+  let auto = !calm;
+  let autoTimer = 0;
+  const select = (i, focus) => {
+    current = (i + picks.length) % picks.length;
+    picks.forEach((p, j) => {
+      p.classList.toggle('on', j === current);
+      p.setAttribute('aria-selected', String(j === current));
+      p.tabIndex = j === current ? 0 : -1;
+    });
+    panels.forEach((p, j) => p.classList.toggle('on', j === current));
+    if (focus) picks[current].focus();
+    // En móvil las tarjetas van en fila: se desplaza hasta la elegida sin mover la página.
+    const row = picks[current].parentElement;
+    if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: picks[current].offsetLeft - row.offsetLeft - 4, behavior: calm ? 'auto' : 'smooth' });
+    if (auto) restartAuto();
+  };
+  const stopAuto = () => { auto = false; clearTimeout(autoTimer); explorer?.classList.remove('auto'); };
+  const restartAuto = () => {
+    clearTimeout(autoTimer);
+    explorer.classList.remove('auto');
+    void explorer.offsetWidth; // reinicia la barra de avance
+    explorer.classList.add('auto');
+    autoTimer = setTimeout(() => select(current + 1), 6000);
+  };
+  picks.forEach((p, i) => {
+    p.addEventListener('click', () => { stopAuto(); select(i); });
+    p.addEventListener('keydown', (e) => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (step) { e.preventDefault(); stopAuto(); select(current + step, true); }
+    });
+  });
+  if (explorer) {
+    select(0);
+    explorer.addEventListener('pointerenter', () => { if (auto) { clearTimeout(autoTimer); explorer.classList.remove('auto'); } });
+    explorer.addEventListener('pointerleave', () => { if (auto) restartAuto(); });
+    new IntersectionObserver(([e]) => {
+      if (!auto) return;
+      if (e.isIntersecting) restartAuto();
+      else { clearTimeout(autoTimer); explorer.classList.remove('auto'); }
+    }, { threshold: 0.3 }).observe(explorer);
+  }
+
+  if (calm) return;
+
+  // Parallax: las pantallas se desplazan a distinta velocidad al hacer scroll.
+  const layers = [
+    ['.lp-hero-art .front', 0.06], ['.lp-hero-art .back', -0.1], ['.lp-float.f1', 0.16], ['.lp-float.f2', -0.18],
+    ['.lp-pad', 0.05], ['.lp-duo .lp-phone:first-child', 0.12], ['.lp-duo .lp-phone:last-child', -0.12], ['.lp-end .lp-icon', 0.1],
+  ].flatMap(([sel, k]) => [...document.querySelectorAll(sel)].map((el) => ({ el, k, t: 0 })));
+  let ticking = false;
+  const parallax = () => {
+    const mid = innerHeight / 2;
+    for (const l of layers) {
+      const r = l.el.getBoundingClientRect();
+      const offset = r.top + r.height / 2 - l.t - mid;
+      if (Math.abs(offset) > innerHeight * 1.5) continue;
+      l.t = -offset * l.k;
+      l.el.style.translate = `0 ${l.t.toFixed(1)}px`;
+    }
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
+  addEventListener('resize', parallax);
+  parallax();
 
   // Aparecer al entrar en pantalla, escalonado dentro de cada grupo.
-  const groups = ['.lp-copy', '.lp-pad', '.lp-timers li', '.lp-center', '.lp-chart', '.lp-acard', '.lp-duo .lp-phone', '.lp-trio > div', '.lp-end > *'];
+  const groups = ['.lp-copy', '.lp-pad', '.lp-timers li', '.lp-center', '.lp-picks', '.lp-stage', '.lp-duo .lp-phone', '.lp-trio > div', '.lp-end > *'];
   groups.forEach((sel) => document.querySelectorAll(sel).forEach((el, i) => {
     el.setAttribute('data-reveal', '');
     el.style.setProperty('--d', String(i % 4));
